@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Pharma Scope</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+  <div>
+    <h1>The Pharma Scope</h1>
+    <p class="tagline">Never guess. Show your source</p>
+  </div>
+  <span class="offline-badge">Offline ready</span>
+  </header>
+
+  <main class="container">
+    <!-- Source switcher -->
+     <div class="source-switcher" role="group" aria-label="Choose drug reference source">
+      <button class="source-btn active" data-source="medscape">Medscape</button>
+      <button class="source-btn active" data-source="emdex">EMDEX</button>
+      <button class="source-btn active" data-source="bnf">BNF</button>
+     </div>
+
+     <!-- HOME-->
+      <section id="home" class="panel">
+        <button class="hero-card" data-go="dose">
+          <span class="hero-title">DoseWise Calculator</span>
+          <span class="hero-sub">Child and adult doses, with source badges</span>
+        </button>
+
+        <div class="grid">
+          <button class="card" data-go="counter"><strong>Counter</strong><span>Counselling cards</span></button>
+          <button class="card" data-go="patients"><strong>Patients</strong><span>Refills and trackers</span></button>
+          <button class="card" data-go="stock"><strong>Pharmacy</strong><span>Stock and Expiry</span></button>
+          <button class="card" data-go="learn"><strong>Learn</strong><span>Quiz and CPD games</span></button>
+        </div>
+      </section>
+
+      <!-- Other rooms: hidden until Step 3 tabs -->
+       <section id="dose" class="panel hidden"><h2>DoseWise</h2><p>Calculator comes in Step 4. </p></section>
+       <section id="counter" class="panel hidden"><h2>Counter</h2><p>Counselling cards come in Step 5. </p></section>
+       <section id="patients" class="panel hidden"><h2>Patients</h2><p>Refills comes in Step 6. </p></section>
+       <section id="stock" class="panel hidden"><h2>Pharmacy</h2><p>Stock and expiry come in Step 7 </p></section>
+      <section id="learn" class="panel hidden"><h2>Learn</h2><p>Quiz comes in Step 8</p></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-go="home">Home</button>
+    <button class="nav-btn active" data-go="dose">Dose</button>
+    <button class="nav-btn active" data-go="counter">Counter</button>
+    <button class="nav-btn active" data-go="stock">Stock</button>
+    <button class="nav-btn active" data-go="stock">Learn</button>
+  </nav>
+
+  <footer class="footer">
+    <p>Supports professional judgement. Always check the source.</p>
+    <p>&copy; Emmanuel Adegbulu. The Pharma Scope</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
