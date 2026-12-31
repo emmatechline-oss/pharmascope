@@ -6,7 +6,7 @@ let currentSource = "medscape";
 
 const sections = document.querySelectorAll(".panel");
 const navButtons = document.querySelectorAll(".nav-btn");
-const goButtons = document.querySelectorAll("[data-go");
+const goButtons = document.querySelectorAll("[data-go]");
 const sourceButtons = document.querySelectorAll(".source-btn");
 
 function showSection(id) {
@@ -28,4 +28,50 @@ sourceButtons.forEach(btn => {
     sourceButtons.forEach(b => b.classList.toggle("active", b === btn));
     console.log("Source chosen: ", currentSource);
   });
+});
+
+const doseForm = document.getElementById("dose-form");
+const doseResult = document.getElementById("dose-result");
+
+doseForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const group = document.querySelector('input[name="group"]:checked').value;
+  const ageYears = Number(document.getElementById("age").value);
+  const weightKg = Number(document.getElementById("weight").value);
+  const drugId = document.getElementById("drug").value;
+
+  if (!drugId || !ageYears || !weightKg) {
+    doseResult.textContent = "Please fill age, weight and drug.";
+    return;
+  }
+
+  const drug = DRUG_DATA.find(item => item.id === drugId);
+  const ageMonths = ageYears * 12;
+
+  const rule = drug.rules.find(item =>
+    item.group === group &&
+    ageMonths >= item.ageMonths[0] &&
+    (item.ageMonths[1] === null || ageMonths <= item.ageMonths[1])
+  );
+
+  if (!rule) {
+    doseResult.textContent = "No checked rule for this patient. Do not guess.";
+    return;
+  }
+
+  let doseText = "";
+  if (rule.mode === "fixed") {
+    doseText = `${rule.doseMg[0]} mg ${rule.freq}`;
+  } else {
+    const dose = Math.min(weightKg * rule.mgPerKgPerDose[0], rule.maxPerDoseMg);
+    doseText = `${dose} mg ${rule.freq} (max ${rule.maxPerDoseMg} mg/dose)`;
+  }
+
+  doseResult.innerHTML = `
+    <h3>${drug.name}</h3>
+    <p><strong>${doseText}</strong></p>
+    <p>Status: ${rule.status} — ${rule.source}</p>
+    <p>${drug.notes.food}</p>
+  `;
 });
