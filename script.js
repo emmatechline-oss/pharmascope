@@ -48,7 +48,7 @@ doseForm.addEventListener("submit", (event) => {
 
   const drug = DRUG_DATA.find(item => item.id === drugId);
   if (!drug || drug.sourceView !== currentSource) {
-    doseResult.textContent = `No checked $ {currentSource.toUpperCase()} rule for this drug. Do not guess.`;
+    doseResult.textContent = `No checked ${currentSource.toUpperCase()} rule for this drug. Do not guess.`;
     return;
   }
   const ageMonths = ageYears * 12;
@@ -60,7 +60,7 @@ doseForm.addEventListener("submit", (event) => {
   );
 
   if (!rule) {
-    doseResult.textContent = "No checked rule for this patient. Do not guess.";
+    doseResult.textContent = "No checked ${currentSource.toUpperCase()} rule for this patient. Do not guess.";
     return;
   }
 
