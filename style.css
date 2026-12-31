@@ -25,3 +25,9 @@ body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:
 .nav-btn{border:0;background:transparent;font-weight:700;color:var(--muted);cursor:pointer;padding:8px}
 .nav-btn.active{color:var(--teal)}
 .footer{max-width:520px;margin:0 auto;padding:8px 16px 20px;color:var(--muted);font-size:13px}
+#dose-form{display:grid;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+#dose-form label{display:grid;gap:6px;font-weight:700}
+#dose-form input[type="number"],#dose-form select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px}
+#dose-form button[type="submit"]{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;cursor:pointer}
+#dose-result{margin-top:14px;background:#e6f4ea;border:1px solid var(--border);border-radius:16px;padding:16px}
+#dose-result:empty{display:none}

@@ -47,6 +47,10 @@ doseForm.addEventListener("submit", (event) => {
   }
 
   const drug = DRUG_DATA.find(item => item.id === drugId);
+  if (!drug || drug.sourceView !== currentSource) {
+    doseResult.textContent = `No checked $ {currentSource.toUpperCase()} rule for this drug. Do not guess.`;
+    return;
+  }
   const ageMonths = ageYears * 12;
 
   const rule = drug.rules.find(item =>
@@ -73,5 +77,8 @@ doseForm.addEventListener("submit", (event) => {
     <p><strong>${doseText}</strong></p>
     <p>Status: ${rule.status} — ${rule.source}</p>
     <p>${drug.notes.food}</p>
-  `;
-});
+  <p><strong>Warnings:</strong></p>
+  <ul>
+    ${drug.notes.warnings.map(w => `<li>${w}</li>`).join(" ")}
+  </ul>
+` });
