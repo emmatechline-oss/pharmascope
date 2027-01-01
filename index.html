@@ -73,7 +73,16 @@
       </form>
       <div id="patient-list"></div>
     </section>
-    <section id="stock" class="panel hidden"><h2>Pharmacy</h2><p>Stock and expiry come in Step 7.</p></section>
+    <section id="stock" class="panel hidden">
+      <h2>Pharmacy</h2>
+      <p>Stock and expiry tracker.</p>
+      <form id="stock-form">
+        <input id="stock-medicine" placeholder="Medicine" required>
+        <input id="stock-qty" type="number" min="0" placeholder="Quality" required>
+        <input id="stock-expiry" type="date" required>
+      </form>
+      <div id="stock-list"></div>
+    </section>
     <section id="learn" class="panel hidden"><h2>Learn</h2><p>Quiz comes in Step 8.</p></section>
   </main>
 

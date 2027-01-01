@@ -120,3 +120,15 @@ document.getElementById("patient-form").addEventListener("submit", e=>{
   document.getElementById("patient-list").appendChild(p);
   e.target.reset();
 });
+document.getElementById("stock-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const med=document.getElementById("stock-qty").value;
+  const exp=new Date(document.getElementById("stock-expiry").value);
+  const days=Math.ceil((exp-new Date())/86400000);
+  const warn=qty<=5?"LOW STOCK":days<=30? "EXPIRY SOON":"";
+  const p=document.creeateElement("p");
+  p.className="counter-card";
+  p.textContent=`${med}:${qty} left, expires ${exp.toDateString()} (${days} days)${warn}`;
+  document.getElementById("stock-list").appendChild(p);
+  e.target.reset();
+});
