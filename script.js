@@ -82,3 +82,23 @@ doseForm.addEventListener("submit", (event) => {
     ${drug.notes.warnings.map(w => `<li>${w}</li>`).join(" ")}
   </ul>
 ` });
+// Step 5a: Counter counselling cards
+const COUNTER_CARDS = [
+  {title: "Allergy check", say:"Ask: have you reacted to any medicine before?", redFlag: "Swelling, wheeze or rash: urgent care." },
+  {title: "Pregnancy and breastfeeding", say:"Ask before recommending. If unsure, seek senior advice.", redFlag: "Do not guess. Refer when unsure."},
+  {title: "Red flags", say:"Severe pain, breathing difficulty, confusion, bleeding or dehydration needs urgent assessment.", redFlag: "Hospital, not another tablet."},
+];
+const counterCards=document.getElementById("counter-cards");
+COUNTER_CARDS.forEach(card=> {
+  const box=document.createElement("article");
+  box.className="counter-card";
+  const title=document.createElement("h3");
+  title.textContent=card.title;
+  const say=document.createElement("p");
+  say.textContent=card.say;
+  const redFlag=document.createElement("p");
+  redFlag.className="red-flag";
+  redFlag.textContent=card.redFlag;
+  box.append(title,say,redFlag);
+  counterCards.appendChild(box);
+});
