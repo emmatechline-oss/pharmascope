@@ -102,3 +102,9 @@ COUNTER_CARDS.forEach(card=> {
   box.append(title,say,redFlag);
   counterCards.appendChild(box);
 });
+document.getElementById("counter-search").addEventListener("input", e=>{
+  const q=e.target.value.tolowerCase();
+  document.querySelectorAll(".counter-card").forEach(card=>{
+    card.style.display=card.textContent.toLowerCase().includes(q)?"":"none"
+  });
+});
