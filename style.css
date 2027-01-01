@@ -34,3 +34,6 @@ body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:
 .counter-card{background: var(--card); border:1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px }
 .counter-card h3{margin: 0 0 8px}
 .red-flag{color: var(--red); font-weight: 700}
+[data-source]{background:#fff; color: var(--text)}
+[data-source].active{background:var(--teal); color: #fff}
+[data-source]:hover{border-color: var(--teal)}

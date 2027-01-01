@@ -22,11 +22,11 @@ goButtons.forEach(btn => {
   btn.addEventListener("click", () => showSection(btn.dataset.go));
 });
 
-sourceButtons.forEach(btn => {
+document.querySelectorAll("[data-source]").forEach(btn => {
   btn.addEventListener("click", () => {
-    currentSource = btn.dataset.source;
-    sourceButtons.forEach(b => b.classList.toggle("active", b === btn));
-    console.log("Source chosen: ", currentSource);
+    document.querySelectorAll("[data-source]").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    currentSource=btn.dataset.source;
   });
 });
 
@@ -107,4 +107,16 @@ document.getElementById("counter-search").addEventListener("input", e=>{
   document.querySelectorAll(".counter-card").forEach(card=>{
     card.style.display=card.textContent.toLowerCase().includes(q)?"":"none"
   });
+});
+// Step 6a
+document.getElementById("patient-form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const med=document.getElementById("patient-medicine").value; 
+  const days=+document.getElementById("patient-days").value; 
+  const due=new Date(); due.setDate(due.getDate()+days);
+  const p=document.createElement("p");
+  p.className="counter-card";
+  p.textContent=`${med} refill due ${due.toDateString()}`;
+  document.getElementById("patient-list").appendChild(p);
+  e.target.reset();
 });
