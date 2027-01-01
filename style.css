@@ -37,3 +37,6 @@ body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:
 [data-source]{background:#fff; color: var(--text)}
 [data-source].active{background:var(--teal); color: #fff}
 [data-source]:hover{border-color: var(--teal)}
+.badge{padding: 2px 8px; border-radius: 999px;font-weight: 700}
+.badge.confirm{background: #fef3c7; color: #92400e}
+.badge.seen{background: #dcfce7;color: #166534}

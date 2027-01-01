@@ -150,3 +150,6 @@ function showQuiz(){
  });
 }
 showQuiz();
+document.getElementById("report-error").onclick=()=>{
+  document.getElementById("report-result").textContent="Thank you. Note the drug, source and what looks wrong, then tell Emmanuel.";
+};
