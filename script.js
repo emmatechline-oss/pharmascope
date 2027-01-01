@@ -132,3 +132,21 @@ document.getElementById("stock-form").addEventListener("submit",e=>{
   document.getElementById("stock-list").appendChild(p);
   e.target.reset();
 });
+const QUIZ=[
+ {q:"Before recommending, first ask about?",options:["Allergy","Price","Colour"],answer:0},
+ {q:"Red flag breathing difficulty?",options:["Another tablet","Urgent assessment","Wait one week"],answer:1},
+ {q:"Dose rule not checked?",options:["Guess","Show confirm status","Hide source"],answer:1}
+];
+let quizIndex=0,quizScore=0;
+function showQuiz(){
+ const item=QUIZ[quizIndex];
+ document.getElementById("quiz-question").textContent=item?item.q:`Done. Score ${quizScore}/${QUIZ.length}`;
+ const box=document.getElementById("quiz-options");box.innerHTML="";
+ if(!item)return;
+ item.options.forEach((text,i)=>{
+  const b=document.createElement("button");b.textContent=text;
+  b.onclick=()=>{if(i===item.answer)quizScore++;quizIndex++;showQuiz();};
+  box.appendChild(b);
+ });
+}
+showQuiz();
